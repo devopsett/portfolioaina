@@ -359,7 +359,7 @@
     <!-- ===================================================================== -->
     <!-- MODAL DASHBOARD ADMIN (LOG MASUK & PENGURUSAN SEMUA KANDUNGAN)        -->
     <!-- ===================================================================== -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-[#1F1714]/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeAdminModal(event)">
+    <div id="admin-modal" class="fixed inset-0 z-[110] hidden bg-[#1F1714]/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeAdminModal(event)">
         <div class="relative max-w-4xl w-full bg-[#FFFDFB] rounded-3xl overflow-hidden shadow-2xl border border-[#E6DCD1] max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
             <!-- Header Admin -->
             <div class="px-6 py-4 bg-[#3B2B20] text-[#FAF7F2] flex items-center justify-between shrink-0">
@@ -435,8 +435,8 @@
                             </div>
                             <div>
                                 <div class="flex items-center justify-center sm:justify-start gap-2">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#D9B99B]">PIN Akses Pelawat Semasa</span>
-                                    <span id="admin-pin-timer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#4F3B2D] text-[#E5C9B0]">Auto-tukar dalam 60s</span>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#D9B99B]">PIN Akses Pelawat Semasa (Pelayan Selamat)</span>
+                                    <span id="admin-pin-timer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#4F3B2D] text-[#E5C9B0]">Auto-tukar setiap 60s</span>
                                 </div>
                                 <p class="text-xs text-[#DFD2C3] mt-0.5">Kongsikan kod 6-digit ini kepada panel penemuduga untuk membuka portfolio anda.</p>
                             </div>
@@ -448,7 +448,7 @@
                             <button type="button" onclick="copyCurrentPin()" title="Salin PIN" class="p-2.5 rounded-xl bg-[#7D5A44] hover:bg-[#6A4B38] text-[#FAF7F2] transition-colors">
                                 <i data-lucide="copy" class="w-4 h-4"></i>
                             </button>
-                            <button type="button" onclick="generateDynamicPin(true)" title="Jana PIN Baharu" class="p-2.5 rounded-xl bg-[#4F3B2D] hover:bg-[#614938] text-[#E6DCD1] transition-colors">
+                            <button type="button" onclick="fetchServerPin(true)" title="Jana PIN Baharu" class="p-2.5 rounded-xl bg-[#4F3B2D] hover:bg-[#614938] text-[#E6DCD1] transition-colors">
                                 <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -1107,38 +1107,47 @@
         };
 
         // =====================================================================
-        // SISTEM PIN KESELAMATAN DINAMIK (6-DIGIT AUTO-GENERATE)
+        // SISTEM KESELAMATAN PELAYAN (TIADA PIN / PASSWORD DISIMPAN DI HTML)
         // =====================================================================
         let currentDynamicPin = '';
-        let pinSecondsRemaining = 60;
-        let pinInterval = null;
+        let adminSessionToken = '';
+        let pinRefreshInterval = null;
 
-        window.generateDynamicPin = function(manual = false) {
-            const array = new Uint32Array(1);
-            window.crypto.getRandomValues(array);
-            currentDynamicPin = String(100000 + (array[0] % 900000));
-            pinSecondsRemaining = 60;
-
+        // Dapatkan PIN semasa dari pelayan Google Apps Script (hanya untuk pemilik yang telah log masuk)
+        window.fetchServerPin = async function(forceNew = false) {
+            if (!adminSessionToken) return;
             const displayEl = document.getElementById('admin-generated-pin-display');
-            if (displayEl) displayEl.textContent = currentDynamicPin;
+            if (displayEl && forceNew) displayEl.textContent = '......';
 
-            if (manual) showToast('PIN baharu telah dijana!');
+            try {
+                const res = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: forceNew ? 'rotate_pin' : 'get_pin',
+                        token: adminSessionToken
+                    })
+                });
+                const result = await res.json();
+                if (result.status === 'success' && result.pin) {
+                    currentDynamicPin = result.pin;
+                    if (displayEl) displayEl.textContent = currentDynamicPin;
+                    if (forceNew) showToast('PIN baharu telah dijana di pelayan!');
+                }
+            } catch (err) {
+                console.error('Ralat mendapatkan PIN:', err);
+            }
         };
 
-        function startPinTimer() {
-            generateDynamicPin(false);
-            if (pinInterval) clearInterval(pinInterval);
-            pinInterval = setInterval(() => {
-                pinSecondsRemaining--;
-                if (pinSecondsRemaining <= 0) {
-                    generateDynamicPin(false);
-                }
-                const timerEl = document.getElementById('admin-pin-timer');
-                if (timerEl) timerEl.textContent = `Auto-tukar dalam ${pinSecondsRemaining}s`;
-            }, 1000);
+        function startAdminPinSync() {
+            fetchServerPin(false);
+            if (pinRefreshInterval) clearInterval(pinRefreshInterval);
+            pinRefreshInterval = setInterval(() => {
+                if (isAdminAuthenticated) fetchServerPin(false);
+            }, 30000);
         }
 
         window.copyCurrentPin = function() {
+            if (!currentDynamicPin) return;
             const tempInput = document.createElement('input');
             tempInput.value = currentDynamicPin;
             document.body.appendChild(tempInput);
@@ -1148,23 +1157,49 @@
             showToast(`PIN ${currentDynamicPin} berjaya disalin!`);
         };
 
-        window.verifyAccessPin = function(e) {
+        // Pengesahan PIN pelawat terus melalui pelayan (tanpa menyimpan PIN dalam HTML)
+        window.verifyAccessPin = async function(e) {
             e.preventDefault();
-            const entered = document.getElementById('access-pin-input').value.trim();
+            const pinInput = document.getElementById('access-pin-input');
+            const entered = pinInput.value.trim();
             const errorEl = document.getElementById('access-pin-error');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
 
-            if (entered === currentDynamicPin) {
-                errorEl.classList.add('hidden');
-                document.getElementById('access-gate-overlay').classList.add('hidden');
-                sessionStorage.setItem('portfolio_pin_verified', 'true');
-                showToast('Pengesahan PIN berjaya. Selamat datang!');
-            } else {
+            if (!entered) return;
+            submitBtn.disabled = true;
+            const originalHTML = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span>Mengesahkan...</span>';
+
+            try {
+                const res = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'verify_pin',
+                        pin: entered
+                    })
+                });
+                const result = await res.json();
+
+                if (result.status === 'success') {
+                    errorEl.classList.add('hidden');
+                    document.getElementById('access-gate-overlay').classList.add('hidden');
+                    sessionStorage.setItem('portfolio_pin_verified', 'true');
+                    showToast('Pengesahan PIN berjaya. Selamat datang!');
+                } else {
+                    errorEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                errorEl.textContent = 'Gagal menyambung ke pelayan pengesahan. Sila cuba sebentar lagi.';
                 errorEl.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHTML;
+                if (window.lucide) lucide.createIcons();
             }
         };
 
         // =====================================================================
-        // LOG MASUK & PENGURUSAN DASHBOARD ADMIN
+        // LOG MASUK & PENGURUSAN DASHBOARD ADMIN (PENGESAHAN PELAYAN)
         // =====================================================================
         window.openAdminModal = function() {
             document.getElementById('admin-modal').classList.remove('hidden');
@@ -1173,6 +1208,7 @@
                 document.getElementById('admin-dashboard-view').classList.remove('hidden');
                 populateAdminForms();
                 renderAdminList();
+                fetchServerPin(false);
             } else {
                 document.getElementById('admin-login-view').classList.remove('hidden');
                 document.getElementById('admin-dashboard-view').classList.add('hidden');
@@ -1188,30 +1224,56 @@
             document.getElementById('admin-modal').classList.add('hidden');
         };
 
-        window.handleAdminLogin = function(e) {
+        window.handleAdminLogin = async function(e) {
             e.preventDefault();
-            const pass = document.getElementById('admin-password-input').value;
+            const passInput = document.getElementById('admin-password-input');
+            const pass = passInput.value;
             const err = document.getElementById('admin-login-error');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
 
-            if (pass === 'Ainazy_12') {
-                isAdminAuthenticated = true;
-                err.classList.add('hidden');
-                document.getElementById('admin-password-input').value = '';
-                document.getElementById('admin-login-view').classList.add('hidden');
-                document.getElementById('admin-dashboard-view').classList.remove('hidden');
-                // Buka akses halaman utama secara automatik untuk pemilik
-                document.getElementById('access-gate-overlay').classList.add('hidden');
-                sessionStorage.setItem('portfolio_pin_verified', 'true');
-                populateAdminForms();
-                renderAdminList();
-                if (window.lucide) lucide.createIcons();
-            } else {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengesahkan...';
+
+            try {
+                const res = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'admin_login',
+                        password: pass
+                    })
+                });
+                const result = await res.json();
+
+                if (result.status === 'success' && result.token) {
+                    isAdminAuthenticated = true;
+                    adminSessionToken = result.token;
+                    err.classList.add('hidden');
+                    passInput.value = '';
+                    document.getElementById('admin-login-view').classList.add('hidden');
+                    document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                    document.getElementById('access-gate-overlay').classList.add('hidden');
+                    sessionStorage.setItem('portfolio_pin_verified', 'true');
+                    populateAdminForms();
+                    renderAdminList();
+                    startAdminPinSync();
+                    if (window.lucide) lucide.createIcons();
+                } else {
+                    err.classList.remove('hidden');
+                }
+            } catch (error) {
+                err.textContent = 'Ralat sambungan pelayan. Sila cuba lagi.';
                 err.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Buka Dashboard Admin';
             }
         };
 
         window.logoutAdmin = function() {
             isAdminAuthenticated = false;
+            adminSessionToken = '';
+            currentDynamicPin = '';
+            if (pinRefreshInterval) clearInterval(pinRefreshInterval);
             document.getElementById('admin-dashboard-view').classList.add('hidden');
             document.getElementById('admin-login-view').classList.remove('hidden');
         };
@@ -1451,6 +1513,8 @@
                     const res = await fetch(GOOGLE_APPS_SCRIPT_URL, {
                         method: 'POST',
                         body: JSON.stringify({
+                            action: 'upload_file',
+                            token: adminSessionToken,
                             type: type,
                             fileName: file.name,
                             mimeType: file.type,
@@ -1622,7 +1686,6 @@
 
         // Permulaan Halaman
         window.addEventListener('DOMContentLoaded', () => {
-            startPinTimer();
             if (sessionStorage.getItem('portfolio_pin_verified') === 'true') {
                 document.getElementById('access-gate-overlay').classList.add('hidden');
             }
