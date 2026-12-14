@@ -51,10 +51,10 @@
             </div>
             
             <div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-[#8C7362]">Akses Terkawal • Portfolio Sulit</span>
-                <h2 class="font-display text-2xl font-bold text-[#2C221E] mt-1">Pengesahan PIN Keselamatan</h2>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#8C7362]">Akses Terkawal</span>
+                <h2 class="font-display text-2xl font-bold text-[#2C221E] mt-1">Pengesahan Akses Portfolio</h2>
                 <p class="text-xs sm:text-sm text-[#6E5A4F] mt-1.5 leading-relaxed">
-                    Portfolio ini dilindungi. Sila dapatkan <strong>kod PIN 6-digit</strong> daripada pemilik portfolio (<strong>Nurul Aina</strong>) untuk mengakses kandungan dan hasil kerja.
+                    Sila masukkan <strong>kod PIN 6-digit</strong> yang diberikan oleh <strong>Nurul Aina</strong> untuk melihat profil dan hasil kerja. Setiap PIN hanya sah untuk sekali penggunaan.
                 </p>
             </div>
 
@@ -62,11 +62,11 @@
             <div class="bg-[#F6EFE6] border border-[#DFD2C3] rounded-2xl p-4 space-y-2.5 text-center">
                 <div class="flex items-center justify-center gap-2 text-xs font-semibold text-[#5C4332]">
                     <i data-lucide="key-round" class="w-4 h-4 text-[#8B6249]"></i>
-                    <span>Belum mempunyai PIN akses semasa?</span>
+                    <span>Perlukan kod PIN akses?</span>
                 </div>
                 <a id="gate-whatsapp-btn" href="https://wa.me/601121276440?text=Assalamualaikum%20Aina%2C%20saya%20ingin%20memohon%20kod%20PIN%20untuk%20mengakses%20portfolio%20anda." target="_blank" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFFDFB] hover:bg-[#EFE8DF] border border-[#D6C7B7] text-xs font-bold text-[#4A3728] transition-colors shadow-sm">
                     <i data-lucide="message-circle" class="w-3.5 h-3.5 text-[#7D5A44]"></i>
-                    <span>Minta PIN daripada Pemilik (WhatsApp)</span>
+                    <span>Hubungi Nurul Aina (WhatsApp)</span>
                 </a>
             </div>
 
@@ -80,10 +80,10 @@
                     required
                     class="w-full px-4 py-3.5 rounded-xl border border-[#D6C7B7] bg-white text-center font-display text-lg font-bold tracking-[0.2em] text-[#2C221E] focus:outline-none focus:ring-2 focus:ring-[#4A3728]"
                 />
-                <p id="access-pin-error" class="hidden text-xs font-semibold text-rose-600">PIN tidak sah atau telah tamat tempoh. Sila semak PIN terkini daripada pemilik.</p>
+                <p id="access-pin-error" class="hidden text-xs font-semibold text-rose-600">Kod PIN tidak sah atau telah digunakan. Sila dapatkan kod baharu.</p>
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-[#4A3728] hover:bg-[#38291E] text-[#FAF7F2] text-sm font-semibold transition-all shadow-md flex items-center justify-center gap-2">
                     <i data-lucide="unlock" class="w-4 h-4"></i>
-                    <span>Sahkan & Buka Portfolio</span>
+                    <span>Buka Portfolio</span>
                 </button>
             </form>
 
@@ -208,19 +208,16 @@
         </div>
     </header>
 
-    <!-- Bahagian Galeri Hasil Kerja (View-Only) -->
+    <!-- Bahagian Galeri Hasil Kerja -->
     <section id="portfolio" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E6DCD1] pb-5">
             <div>
-                <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#967E6E]">
-                    <i data-lucide="eye" class="w-3.5 h-3.5 text-[#7D5A44]"></i>
-                    <span>Mod Tontonan Sahaja (View-Only)</span>
-                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#967E6E]">Karya & Projek Terpilih</span>
                 <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2C221E] mt-1">Portfolio Video & Rekaan Poster</h2>
             </div>
 
             <!-- Penapis Kategori -->
-            <div class="inline-flex p-1.5 rounded-2xl bg-[#FFFDFB] border border-[#E6DCD1] shadow-sm self-start">
+            <div class="inline-flex p-1.5 rounded-2xl bg-[#FFFDFB] border border-[#E6DCD1] shadow-sm self-start sm:self-auto">
                 <button onclick="filterShowcase('all')" id="filter-all" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#4A3728] text-[#FAF7F2] transition-all shadow-sm">
                     Semua Karya
                 </button>
@@ -258,7 +255,7 @@
                 <p id="modal-desc">Penerangan hasil kerja.</p>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8C7362] shrink-0">
                     <i data-lucide="shield" class="w-3.5 h-3.5 text-[#7D5A44]"></i>
-                    <span>Hak Cipta Terpelihara • Paparan Sahaja</span>
+                    <span>Hak Cipta Terpelihara</span>
                 </span>
             </div>
         </div>
@@ -373,9 +370,6 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span id="cloud-status-badge" class="hidden sm:inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#8B6249]/30 text-[#E5C9B0] border border-[#C4A88E]/30">
-                        Simpanan Awan Aktif
-                    </span>
                     <button onclick="forceCloseAdminModal()" class="p-2 rounded-xl bg-[#4F3B2D] hover:bg-[#614938] text-[#E6DCD1] hover:text-white transition-colors">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
@@ -435,10 +429,10 @@
                             </div>
                             <div>
                                 <div class="flex items-center justify-center sm:justify-start gap-2">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#D9B99B]">PIN Akses Pelawat Semasa (Pelayan Selamat)</span>
-                                    <span id="admin-pin-timer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#4F3B2D] text-[#E5C9B0]">Auto-tukar setiap 60s</span>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#D9B99B]">Kod PIN Akses Pelawat (Sekali Guna)</span>
+                                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#4F3B2D] text-[#E5C9B0]">Had Sesi: 10 Minit</span>
                                 </div>
-                                <p class="text-xs text-[#DFD2C3] mt-0.5">Kongsikan kod 6-digit ini kepada panel penemuduga untuk membuka portfolio anda.</p>
+                                <p class="text-xs text-[#DFD2C3] mt-0.5">PIN ini akan bertukar secara automatik sebaik sahaja digunakan oleh pelawat.</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-2.5 shrink-0">
@@ -806,8 +800,6 @@
         async function initCloudStorage() {
             try {
                 if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    const badge = document.getElementById('cloud-status-badge');
-                    if (badge) badge.textContent = 'Mod Simpanan Sesi Tempatan';
                     return;
                 }
 
@@ -1096,11 +1088,43 @@
         };
 
         // =====================================================================
-        // SISTEM KESELAMATAN PELAYAN (TIADA PIN / PASSWORD DISIMPAN DI HTML)
+        // SISTEM KESELAMATAN PELAYAN (ONE-TIME PIN & HAD SESI 10 MINIT)
         // =====================================================================
         let currentDynamicPin = '';
         let adminSessionToken = '';
-        let pinRefreshInterval = null;
+        let sessionExpiryTimer = null;
+        const SESSION_DURATION_MS = 10 * 60 * 1000; // 10 minit
+
+        // Kunci semula halaman apabila sesi 10 minit tamat
+        function lockPortfolioSession(showExpiredMsg = false) {
+            sessionStorage.removeItem('portfolio_pin_verified');
+            sessionStorage.removeItem('portfolio_session_expiry');
+            if (sessionExpiryTimer) clearTimeout(sessionExpiryTimer);
+
+            const gateOverlay = document.getElementById('access-gate-overlay');
+            const errorEl = document.getElementById('access-pin-error');
+            const pinInput = document.getElementById('access-pin-input');
+
+            if (pinInput) pinInput.value = '';
+            if (gateOverlay) gateOverlay.classList.remove('hidden');
+            if (showExpiredMsg && errorEl) {
+                errorEl.textContent = 'Tempoh akses 10 minit anda telah tamat. Sila masukkan kod PIN baharu.';
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        // Mulakan pemasa kiraan detik sesi 10 minit
+        function startVisitorSessionTimer(expiryTimestamp) {
+            if (sessionExpiryTimer) clearTimeout(sessionExpiryTimer);
+            const remaining = expiryTimestamp - Date.now();
+            if (remaining <= 0) {
+                lockPortfolioSession(true);
+                return;
+            }
+            sessionExpiryTimer = setTimeout(() => {
+                lockPortfolioSession(true);
+            }, remaining);
+        }
 
         // Dapatkan PIN semasa dari pelayan Google Apps Script (hanya untuk pemilik yang telah log masuk)
         window.fetchServerPin = async function(forceNew = false) {
@@ -1120,20 +1144,12 @@
                 if (result.status === 'success' && result.pin) {
                     currentDynamicPin = result.pin;
                     if (displayEl) displayEl.textContent = currentDynamicPin;
-                    if (forceNew) showToast('PIN baharu telah dijana di pelayan!');
+                    if (forceNew) showToast('Kod PIN baharu telah dijana!');
                 }
             } catch (err) {
                 console.error('Ralat mendapatkan PIN:', err);
             }
         };
-
-        function startAdminPinSync() {
-            fetchServerPin(false);
-            if (pinRefreshInterval) clearInterval(pinRefreshInterval);
-            pinRefreshInterval = setInterval(() => {
-                if (isAdminAuthenticated) fetchServerPin(false);
-            }, 30000);
-        }
 
         window.copyCurrentPin = function() {
             if (!currentDynamicPin) return;
@@ -1146,7 +1162,7 @@
             showToast(`PIN ${currentDynamicPin} berjaya disalin!`);
         };
 
-        // Pengesahan PIN pelawat terus melalui pelayan (tanpa menyimpan PIN dalam HTML)
+        // Pengesahan One-Time PIN pelawat terus melalui pelayan
         window.verifyAccessPin = async function(e) {
             e.preventDefault();
             const pinInput = document.getElementById('access-pin-input');
@@ -1170,15 +1186,19 @@
                 const result = await res.json();
 
                 if (result.status === 'success') {
+                    const expiryTime = Date.now() + SESSION_DURATION_MS;
                     errorEl.classList.add('hidden');
                     document.getElementById('access-gate-overlay').classList.add('hidden');
                     sessionStorage.setItem('portfolio_pin_verified', 'true');
-                    showToast('Pengesahan PIN berjaya. Selamat datang!');
+                    sessionStorage.setItem('portfolio_session_expiry', String(expiryTime));
+                    startVisitorSessionTimer(expiryTime);
+                    showToast('Akses dibenarkan untuk tempoh 10 minit.');
                 } else {
+                    errorEl.textContent = 'Kod PIN tidak sah atau telah digunakan. Sila dapatkan kod baharu.';
                     errorEl.classList.remove('hidden');
                 }
             } catch (err) {
-                errorEl.textContent = 'Gagal menyambung ke pelayan pengesahan. Sila cuba sebentar lagi.';
+                errorEl.textContent = 'Gagal menyambung ke sistem pengesahan. Sila cuba sebentar lagi.';
                 errorEl.classList.remove('hidden');
             } finally {
                 submitBtn.disabled = false;
@@ -1241,16 +1261,16 @@
                     document.getElementById('admin-login-view').classList.add('hidden');
                     document.getElementById('admin-dashboard-view').classList.remove('hidden');
                     document.getElementById('access-gate-overlay').classList.add('hidden');
-                    sessionStorage.setItem('portfolio_pin_verified', 'true');
+                    if (sessionExpiryTimer) clearTimeout(sessionExpiryTimer);
                     populateAdminForms();
                     renderAdminList();
-                    startAdminPinSync();
+                    fetchServerPin(false);
                     if (window.lucide) lucide.createIcons();
                 } else {
                     err.classList.remove('hidden');
                 }
             } catch (error) {
-                err.textContent = 'Ralat sambungan pelayan. Sila cuba lagi.';
+                err.textContent = 'Ralat sambungan. Sila cuba lagi.';
                 err.classList.remove('hidden');
             } finally {
                 submitBtn.disabled = false;
@@ -1262,7 +1282,6 @@
             isAdminAuthenticated = false;
             adminSessionToken = '';
             currentDynamicPin = '';
-            if (pinRefreshInterval) clearInterval(pinRefreshInterval);
             document.getElementById('admin-dashboard-view').classList.add('hidden');
             document.getElementById('admin-login-view').classList.remove('hidden');
         };
@@ -1672,9 +1691,16 @@
 
         // Permulaan Halaman
         window.addEventListener('DOMContentLoaded', () => {
-            if (sessionStorage.getItem('portfolio_pin_verified') === 'true') {
+            const isVerified = sessionStorage.getItem('portfolio_pin_verified') === 'true';
+            const expiry = parseInt(sessionStorage.getItem('portfolio_session_expiry') || '0', 10);
+
+            if (isVerified && expiry > Date.now()) {
                 document.getElementById('access-gate-overlay').classList.add('hidden');
+                startVisitorSessionTimer(expiry);
+            } else if (isVerified) {
+                lockPortfolioSession(true);
             }
+
             renderAllSiteContent();
             renderShowcase('all');
             initCloudStorage();
