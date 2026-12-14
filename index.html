@@ -41,61 +41,6 @@
 </head>
 <body oncontextmenu="return false;" class="bg-[#FAF7F2] text-[#2C221E] antialiased selection:bg-[#4A3728] selection:text-[#FAF7F2] select-none">
 
-    <!-- ===================================================================== -->
-    <!-- GERBANG KESELAMATAN PIN DINAMIK (AKSES PERTAMA KALI)                  -->
-    <!-- ===================================================================== -->
-    <div id="access-gate-overlay" class="fixed inset-0 z-[100] bg-[#2C221E]/95 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="max-w-md w-full bg-[#FFFDFB] rounded-3xl border border-[#E6DCD1] p-7 sm:p-9 shadow-2xl text-center space-y-5">
-            <div class="w-14 h-14 rounded-2xl bg-[#F3ECE4] border border-[#DFD2C3] text-[#4A3728] flex items-center justify-center mx-auto">
-                <i data-lucide="shield-alert" class="w-7 h-7"></i>
-            </div>
-            
-            <div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-[#8C7362]">Akses Terkawal</span>
-                <h2 class="font-display text-2xl font-bold text-[#2C221E] mt-1">Pengesahan Akses Portfolio</h2>
-                <p class="text-xs sm:text-sm text-[#6E5A4F] mt-1.5 leading-relaxed">
-                    Sila masukkan <strong>kod PIN 6-digit</strong> yang diberikan oleh <strong>Nurul Aina</strong> untuk melihat profil dan hasil kerja. Setiap PIN hanya sah untuk sekali penggunaan.
-                </p>
-            </div>
-
-            <!-- Makluman Permintaan PIN daripada Pemilik -->
-            <div class="bg-[#F6EFE6] border border-[#DFD2C3] rounded-2xl p-4 space-y-2.5 text-center">
-                <div class="flex items-center justify-center gap-2 text-xs font-semibold text-[#5C4332]">
-                    <i data-lucide="key-round" class="w-4 h-4 text-[#8B6249]"></i>
-                    <span>Perlukan kod PIN akses?</span>
-                </div>
-                <a id="gate-whatsapp-btn" href="https://wa.me/601121276440?text=Assalamualaikum%20Aina%2C%20saya%20ingin%20memohon%20kod%20PIN%20untuk%20mengakses%20portfolio%20anda." target="_blank" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFFDFB] hover:bg-[#EFE8DF] border border-[#D6C7B7] text-xs font-bold text-[#4A3728] transition-colors shadow-sm">
-                    <i data-lucide="message-circle" class="w-3.5 h-3.5 text-[#7D5A44]"></i>
-                    <span>Hubungi Nurul Aina (WhatsApp)</span>
-                </a>
-            </div>
-
-            <form onsubmit="verifyAccessPin(event)" class="space-y-3">
-                <input 
-                    type="text" 
-                    id="access-pin-input" 
-                    maxlength="6"
-                    inputmode="numeric"
-                    placeholder="Masukkan 6-digit PIN" 
-                    required
-                    class="w-full px-4 py-3.5 rounded-xl border border-[#D6C7B7] bg-white text-center font-display text-lg font-bold tracking-[0.2em] text-[#2C221E] focus:outline-none focus:ring-2 focus:ring-[#4A3728]"
-                />
-                <p id="access-pin-error" class="hidden text-xs font-semibold text-rose-600">Kod PIN tidak sah atau telah digunakan. Sila dapatkan kod baharu.</p>
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-[#4A3728] hover:bg-[#38291E] text-[#FAF7F2] text-sm font-semibold transition-all shadow-md flex items-center justify-center gap-2">
-                    <i data-lucide="unlock" class="w-4 h-4"></i>
-                    <span>Buka Portfolio</span>
-                </button>
-            </form>
-
-            <div class="pt-2 border-t border-[#EFE8DF]">
-                <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8C7362] hover:text-[#2C221E] transition-colors">
-                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                    <span>Log Masuk Pemilik</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Bar Navigasi Utama -->
     <nav class="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#E6DCD1]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -421,33 +366,6 @@
                 <!-- Kandungan Tab Admin -->
                 <div class="p-6 overflow-y-auto space-y-6 flex-1">
                     
-                    <!-- KAD PAPARAN PIN AKSES SEMASA UNTUK PEMILIK -->
-                    <div class="bg-[#3B2B20] text-[#FAF7F2] p-4 sm:p-5 rounded-2xl border border-[#5C4332] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-                        <div class="flex items-center gap-3 text-center sm:text-left">
-                            <div class="w-10 h-10 rounded-xl bg-[#8B6249]/30 border border-[#C4A88E]/40 flex items-center justify-center text-[#E5C9B0] shrink-0 hidden sm:flex">
-                                <i data-lucide="shield-check" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <div class="flex items-center justify-center sm:justify-start gap-2">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#D9B99B]">Kod PIN Akses Pelawat (Sekali Guna)</span>
-                                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#4F3B2D] text-[#E5C9B0]">Had Sesi: 10 Minit</span>
-                                </div>
-                                <p class="text-xs text-[#DFD2C3] mt-0.5">PIN ini akan bertukar secara automatik sebaik sahaja digunakan oleh pelawat.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2.5 shrink-0">
-                            <span id="admin-generated-pin-display" class="font-display text-2xl font-extrabold tracking-[0.2em] px-4 py-2 rounded-xl bg-[#2C221E] border border-[#5C4332] text-[#FAF7F2] select-all">
-                                ------
-                            </span>
-                            <button type="button" onclick="copyCurrentPin()" title="Salin PIN" class="p-2.5 rounded-xl bg-[#7D5A44] hover:bg-[#6A4B38] text-[#FAF7F2] transition-colors">
-                                <i data-lucide="copy" class="w-4 h-4"></i>
-                            </button>
-                            <button type="button" onclick="fetchServerPin(true)" title="Jana PIN Baharu" class="p-2.5 rounded-xl bg-[#4F3B2D] hover:bg-[#614938] text-[#E6DCD1] transition-colors">
-                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </div>
-
                     <!-- TAB 1: GALERI KARYA (TAMBAH, EDIT & PADAM) -->
                     <div id="admin-tab-works" class="space-y-6">
                         <div class="bg-[#F6EFE6] p-5 rounded-2xl border border-[#E6DCD1] space-y-4">
@@ -684,10 +602,6 @@
     </div>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
         // Data lalai profil, pengalaman & kemahiran (berdasarkan resume)
         const defaultSiteContent = {
             profile: {
@@ -792,60 +706,45 @@
         let showcaseItems = [...defaultShowcaseItems];
         let currentFilter = 'all';
         let isAdminAuthenticated = false;
-        let db = null;
-        let currentUser = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'portfolio-aina-2026';
 
-        // Mulakan sambungan Firebase Firestore (jika konfigurasi persekitaran tersedia)
-        async function initCloudStorage() {
+        // Muat turun semua karya dan konfigurasi laman terus dari pelayan Google Apps Script (kekal walaupun refresh)
+        async function loadCloudDataFromServer() {
             try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    return;
-                }
-
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
-
-                const itemsRef = collection(db, 'artifacts', appId, 'public', 'data', 'portfolio_items');
-                onSnapshot(itemsRef, (snapshot) => {
-                    if (!snapshot.empty) {
-                        const loaded = [];
-                        snapshot.forEach((docSnap) => {
-                            loaded.push({ id: docSnap.id, ...docSnap.data() });
-                        });
-                        loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                        showcaseItems = loaded;
-                    } else {
-                        showcaseItems = [...defaultShowcaseItems];
-                    }
-                    renderShowcase(currentFilter);
-                    renderAdminList();
-                }, (error) => {
-                    console.error("Ralat Firestore:", error);
+                const res = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'get_public_data' })
                 });
-
-                // Dengar perubahan profil, pengalaman, pendidikan & kemahiran
-                const contentDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'main');
-                onSnapshot(contentDocRef, (docSnap) => {
-                    if (docSnap.exists()) {
-                        siteContent = { ...defaultSiteContent, ...docSnap.data() };
+                const result = await res.json();
+                if (result.status === 'success') {
+                    if (Array.isArray(result.items) && result.items.length > 0) {
+                        showcaseItems = result.items;
+                    }
+                    if (result.siteContent) {
+                        siteContent = { ...defaultSiteContent, ...result.siteContent };
                     }
                     renderAllSiteContent();
-                }, (error) => {
-                    console.error("Ralat kandungan laman:", error);
+                    renderShowcase(currentFilter);
+                    renderAdminList();
+                }
+            } catch (err) {
+                console.error('Ralat memuat turun data pelayan:', err);
+            }
+        }
+
+        // Simpan senarai karya terkini ke pelayan Google Apps Script supaya tidak hilang bila refresh
+        async function syncPortfolioItemsToServer() {
+            if (!adminSessionToken) return;
+            try {
+                await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'save_portfolio_items',
+                        token: adminSessionToken,
+                        items: showcaseItems
+                    })
                 });
             } catch (err) {
-                console.error("Ralat permulaan awan:", err);
+                console.error('Ralat menyimpan senarai karya:', err);
             }
         }
 
@@ -875,8 +774,6 @@
             const waNumber = cleanPhone.startsWith('60') ? cleanPhone : '60' + cleanPhone.replace(/^0/, '');
             const waLink = document.getElementById('whatsapp-link');
             if (waLink) waLink.href = `https://wa.me/${waNumber}`;
-            const gateWaBtn = document.getElementById('gate-whatsapp-btn');
-            if (gateWaBtn) gateWaBtn.href = `https://wa.me/${waNumber}?text=Assalamualaikum%20Aina%2C%20saya%20ingin%20memohon%20kod%20PIN%20untuk%20mengakses%20portfolio%20anda.`;
 
             // Papar Pengalaman Kerja
             const expList = document.getElementById('experience-display-list');
@@ -1088,128 +985,10 @@
         };
 
         // =====================================================================
-        // SISTEM KESELAMATAN PELAYAN (ONE-TIME PIN & HAD SESI 10 MINIT)
-        // =====================================================================
-        let currentDynamicPin = '';
-        let adminSessionToken = '';
-        let sessionExpiryTimer = null;
-        const SESSION_DURATION_MS = 10 * 60 * 1000; // 10 minit
-
-        // Kunci semula halaman apabila sesi 10 minit tamat
-        function lockPortfolioSession(showExpiredMsg = false) {
-            sessionStorage.removeItem('portfolio_pin_verified');
-            sessionStorage.removeItem('portfolio_session_expiry');
-            if (sessionExpiryTimer) clearTimeout(sessionExpiryTimer);
-
-            const gateOverlay = document.getElementById('access-gate-overlay');
-            const errorEl = document.getElementById('access-pin-error');
-            const pinInput = document.getElementById('access-pin-input');
-
-            if (pinInput) pinInput.value = '';
-            if (gateOverlay) gateOverlay.classList.remove('hidden');
-            if (showExpiredMsg && errorEl) {
-                errorEl.textContent = 'Tempoh akses 10 minit anda telah tamat. Sila masukkan kod PIN baharu.';
-                errorEl.classList.remove('hidden');
-            }
-        }
-
-        // Mulakan pemasa kiraan detik sesi 10 minit
-        function startVisitorSessionTimer(expiryTimestamp) {
-            if (sessionExpiryTimer) clearTimeout(sessionExpiryTimer);
-            const remaining = expiryTimestamp - Date.now();
-            if (remaining <= 0) {
-                lockPortfolioSession(true);
-                return;
-            }
-            sessionExpiryTimer = setTimeout(() => {
-                lockPortfolioSession(true);
-            }, remaining);
-        }
-
-        // Dapatkan PIN semasa dari pelayan Google Apps Script (hanya untuk pemilik yang telah log masuk)
-        window.fetchServerPin = async function(forceNew = false) {
-            if (!adminSessionToken) return;
-            const displayEl = document.getElementById('admin-generated-pin-display');
-            if (displayEl && forceNew) displayEl.textContent = '......';
-
-            try {
-                const res = await fetch(GOOGLE_APPS_SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        action: forceNew ? 'rotate_pin' : 'get_pin',
-                        token: adminSessionToken
-                    })
-                });
-                const result = await res.json();
-                if (result.status === 'success' && result.pin) {
-                    currentDynamicPin = result.pin;
-                    if (displayEl) displayEl.textContent = currentDynamicPin;
-                    if (forceNew) showToast('Kod PIN baharu telah dijana!');
-                }
-            } catch (err) {
-                console.error('Ralat mendapatkan PIN:', err);
-            }
-        };
-
-        window.copyCurrentPin = function() {
-            if (!currentDynamicPin) return;
-            const tempInput = document.createElement('input');
-            tempInput.value = currentDynamicPin;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast(`PIN ${currentDynamicPin} berjaya disalin!`);
-        };
-
-        // Pengesahan One-Time PIN pelawat terus melalui pelayan
-        window.verifyAccessPin = async function(e) {
-            e.preventDefault();
-            const pinInput = document.getElementById('access-pin-input');
-            const entered = pinInput.value.trim();
-            const errorEl = document.getElementById('access-pin-error');
-            const submitBtn = e.target.querySelector('button[type="submit"]');
-
-            if (!entered) return;
-            submitBtn.disabled = true;
-            const originalHTML = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<span>Mengesahkan...</span>';
-
-            try {
-                const res = await fetch(GOOGLE_APPS_SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        action: 'verify_pin',
-                        pin: entered
-                    })
-                });
-                const result = await res.json();
-
-                if (result.status === 'success') {
-                    const expiryTime = Date.now() + SESSION_DURATION_MS;
-                    errorEl.classList.add('hidden');
-                    document.getElementById('access-gate-overlay').classList.add('hidden');
-                    sessionStorage.setItem('portfolio_pin_verified', 'true');
-                    sessionStorage.setItem('portfolio_session_expiry', String(expiryTime));
-                    startVisitorSessionTimer(expiryTime);
-                    showToast('Akses dibenarkan untuk tempoh 10 minit.');
-                } else {
-                    errorEl.textContent = 'Kod PIN tidak sah atau telah digunakan. Sila dapatkan kod baharu.';
-                    errorEl.classList.remove('hidden');
-                }
-            } catch (err) {
-                errorEl.textContent = 'Gagal menyambung ke sistem pengesahan. Sila cuba sebentar lagi.';
-                errorEl.classList.remove('hidden');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalHTML;
-                if (window.lucide) lucide.createIcons();
-            }
-        };
-
-        // =====================================================================
         // LOG MASUK & PENGURUSAN DASHBOARD ADMIN (PENGESAHAN PELAYAN)
         // =====================================================================
+        let adminSessionToken = '';
+
         window.openAdminModal = function() {
             document.getElementById('admin-modal').classList.remove('hidden');
             if (isAdminAuthenticated) {
@@ -1217,7 +996,6 @@
                 document.getElementById('admin-dashboard-view').classList.remove('hidden');
                 populateAdminForms();
                 renderAdminList();
-                fetchServerPin(false);
             } else {
                 document.getElementById('admin-login-view').classList.remove('hidden');
                 document.getElementById('admin-dashboard-view').classList.add('hidden');
@@ -1260,11 +1038,8 @@
                     passInput.value = '';
                     document.getElementById('admin-login-view').classList.add('hidden');
                     document.getElementById('admin-dashboard-view').classList.remove('hidden');
-                    document.getElementById('access-gate-overlay').classList.add('hidden');
-                    if (sessionExpiryTimer) clearTimeout(sessionExpiryTimer);
                     populateAdminForms();
                     renderAdminList();
-                    fetchServerPin(false);
                     if (window.lucide) lucide.createIcons();
                 } else {
                     err.classList.remove('hidden');
@@ -1281,7 +1056,6 @@
         window.logoutAdmin = function() {
             isAdminAuthenticated = false;
             adminSessionToken = '';
-            currentDynamicPin = '';
             document.getElementById('admin-dashboard-view').classList.add('hidden');
             document.getElementById('admin-login-view').classList.remove('hidden');
         };
@@ -1356,10 +1130,16 @@
 
         async function persistSiteContent() {
             renderAllSiteContent();
-            if (db) {
+            if (adminSessionToken) {
                 try {
-                    const contentDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'main');
-                    await setDoc(contentDocRef, siteContent);
+                    await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            action: 'save_site_content',
+                            token: adminSessionToken,
+                            siteContent: siteContent
+                        })
+                    });
                 } catch (err) {
                     console.error("Ralat simpan konfigurasi:", err);
                 }
@@ -1552,17 +1332,11 @@
                         if (!driveFileId) payload.driveFileId = showcaseItems[existingIdx].driveFileId || '';
                         showcaseItems[existingIdx] = { ...showcaseItems[existingIdx], ...payload };
                     }
-                    if (db && !editId.startsWith('default-') && !editId.startsWith('local-')) {
-                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_items', editId), payload);
-                    }
+                    await syncPortfolioItemsToServer();
                     showToast('Karya berjaya dikemas kini!');
                 } else {
-                    if (db) {
-                        const itemsRef = collection(db, 'artifacts', appId, 'public', 'data', 'portfolio_items');
-                        await addDoc(itemsRef, payload);
-                    } else {
-                        showcaseItems.unshift({ id: 'local-' + Date.now(), ...payload });
-                    }
+                    showcaseItems.unshift({ id: 'item-' + Date.now(), ...payload });
+                    await syncPortfolioItemsToServer();
                     showToast('Karya baharu berjaya disimpan & dipaparkan!');
                 }
 
@@ -1612,13 +1386,7 @@
             showcaseItems = showcaseItems.filter(i => i.id !== id);
             renderShowcase(currentFilter);
             renderAdminList();
-            if (db && !id.startsWith('default-') && !id.startsWith('local-')) {
-                try {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_items', id));
-                } catch (err) {
-                    console.error("Ralat padam:", err);
-                }
-            }
+            await syncPortfolioItemsToServer();
             showToast('Karya telah dipadam daripada galeri.');
         };
 
@@ -1691,19 +1459,9 @@
 
         // Permulaan Halaman
         window.addEventListener('DOMContentLoaded', () => {
-            const isVerified = sessionStorage.getItem('portfolio_pin_verified') === 'true';
-            const expiry = parseInt(sessionStorage.getItem('portfolio_session_expiry') || '0', 10);
-
-            if (isVerified && expiry > Date.now()) {
-                document.getElementById('access-gate-overlay').classList.add('hidden');
-                startVisitorSessionTimer(expiry);
-            } else if (isVerified) {
-                lockPortfolioSession(true);
-            }
-
             renderAllSiteContent();
             renderShowcase('all');
-            initCloudStorage();
+            loadCloudDataFromServer();
             if (window.lucide) lucide.createIcons();
         });
     </script>
