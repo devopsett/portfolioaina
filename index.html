@@ -37,20 +37,25 @@
             user-select: text !important;
             -webkit-user-select: text !important;
         }
+        /* Halang skrol melintang pada telefon pintar */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
     </style>
 </head>
 <body oncontextmenu="return false;" class="bg-[#FAF7F2] text-[#2C221E] antialiased selection:bg-[#4A3728] selection:text-[#FAF7F2] select-none">
 
     <!-- Bar Navigasi Utama -->
-    <nav class="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#E6DCD1]">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="#utama" class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-[#4A3728] text-[#FAF7F2] font-display font-bold text-sm flex items-center justify-center shadow-sm">
+    <nav class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6DCD1]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <a href="#utama" class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-[#4A3728] text-[#FAF7F2] font-display font-bold text-sm flex items-center justify-center shadow-sm shrink-0">
                     NA
                 </div>
-                <div>
-                    <span class="font-display font-bold text-sm sm:text-base text-[#2C221E] block leading-none">Nurul Aina</span>
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-[#8C7362]">Portfolio Profesional</span>
+                <div class="min-w-0">
+                    <span class="font-display font-bold text-sm sm:text-base text-[#2C221E] block leading-none truncate">Nurul Aina</span>
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-[#8C7362] block truncate mt-0.5">Portfolio Profesional</span>
                 </div>
             </a>
 
@@ -62,53 +67,53 @@
                 <a href="#hubungi" class="hover:text-[#2C221E] transition-colors">Hubungi</a>
             </div>
 
-            <div class="flex items-center gap-2">
-                <button onclick="openAdminModal()" class="p-2 rounded-xl bg-[#F3ECE4] hover:bg-[#E6DCD1] text-[#4A3728] border border-[#DFD2C3] transition-colors" title="Dashboard Admin">
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openAdminModal()" class="p-2.5 rounded-xl bg-[#F3ECE4] hover:bg-[#E6DCD1] text-[#4A3728] border border-[#DFD2C3] transition-colors" title="Dashboard Admin">
                     <i data-lucide="lock" class="w-4 h-4"></i>
                 </button>
-                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl bg-[#F3ECE4] text-[#4A3728] border border-[#DFD2C3]">
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-[#F3ECE4] text-[#4A3728] border border-[#DFD2C3]">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
         </div>
 
         <!-- Menu Mudah Alih -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#FFFDFB] border-b border-[#E6DCD1] px-4 py-3 space-y-2 text-xs font-semibold text-[#5E4D44]">
-            <a href="#utama" class="block py-2 hover:text-[#2C221E]">Profil Calon</a>
-            <a href="#portfolio" class="block py-2 hover:text-[#2C221E]">Hasil Kerja</a>
-            <a href="#kelayakan" class="block py-2 hover:text-[#2C221E]">Pengalaman & Kemahiran</a>
-            <a href="#hubungi" class="block py-2 hover:text-[#2C221E]">Hubungi</a>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#FFFDFB] border-b border-[#E6DCD1] px-4 py-3 space-y-1 text-sm font-semibold text-[#5E4D44] shadow-md">
+            <a href="#utama" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-[#F3ECE4] hover:text-[#2C221E]">Profil Calon</a>
+            <a href="#portfolio" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-[#F3ECE4] hover:text-[#2C221E]">Hasil Kerja</a>
+            <a href="#kelayakan" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-[#F3ECE4] hover:text-[#2C221E]">Pengalaman & Kemahiran</a>
+            <a href="#hubungi" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-[#F3ECE4] hover:text-[#2C221E]">Hubungi</a>
         </div>
     </nav>
 
     <!-- Bahagian Utama: Profil & Ringkasan Eksekutif -->
-    <header id="utama" class="pt-12 pb-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="bg-[#FFFDFB] rounded-3xl border border-[#E6DCD1] p-7 sm:p-10 shadow-sm">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                <div class="space-y-4 max-w-2xl">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3ECE4] border border-[#DFD2C3] text-xs font-semibold text-[#5C4332]">
-                        <span class="w-2 h-2 rounded-full bg-[#7D5A44] animate-pulse"></span>
-                        <span id="disp-status">Sedia untuk Sesi Temuduga & Penempatan Kerja</span>
+    <header id="utama" class="pt-6 sm:pt-12 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="bg-[#FFFDFB] rounded-3xl border border-[#E6DCD1] p-5 sm:p-10 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+                <div class="space-y-3.5 sm:space-y-4 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F3ECE4] border border-[#DFD2C3] text-[11px] sm:text-xs font-semibold text-[#5C4332] max-w-full">
+                        <span class="w-2 h-2 rounded-full bg-[#7D5A44] animate-pulse shrink-0"></span>
+                        <span id="disp-status" class="truncate">Sedia untuk Sesi Temuduga & Penempatan Kerja</span>
                     </div>
 
-                    <h1 id="disp-name" class="font-display text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#2C221E] tracking-tight leading-tight">
+                    <h1 id="disp-name" class="font-display text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-[#2C221E] tracking-tight leading-tight break-words">
                         Nurul Aina Binti Che Zaiwai
                     </h1>
 
-                    <p id="disp-headline" class="text-sm sm:text-base font-semibold text-[#7A6254]">
+                    <p id="disp-headline" class="text-xs sm:text-base font-semibold text-[#7A6254] leading-snug">
                         Graduan Sarjana Muda Pentadbiran Muamalat (Kepujian) • Pencipta Kandungan Digital & Penyunting Video
                     </p>
 
-                    <p id="disp-bio" class="text-sm text-[#5E4D44] leading-relaxed">
+                    <p id="disp-bio" class="text-xs sm:text-sm text-[#5E4D44] leading-relaxed">
                         Graduan yang teliti dan bermotivasi tinggi dengan asas kukuh dalam prinsip kewangan Islam, pentadbiran komersial, serta pengalaman praktikal dalam penyuntingan video promosi dan rekaan bahan pemasaran digital.
                     </p>
 
-                    <div class="pt-2 flex flex-wrap gap-3">
-                        <a href="#portfolio" class="px-5 py-3 rounded-xl bg-[#4A3728] hover:bg-[#38291E] text-[#FAF7F2] text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center gap-2">
+                    <div class="pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+                        <a href="#portfolio" class="w-full sm:w-auto justify-center px-5 py-3.5 sm:py-3 rounded-xl bg-[#4A3728] hover:bg-[#38291E] text-[#FAF7F2] text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center gap-2">
                             <i data-lucide="play-circle" class="w-4 h-4"></i>
                             <span>Lihat Hasil Kerja</span>
                         </a>
-                        <a href="#hubungi" class="px-5 py-3 rounded-xl bg-[#F3ECE4] hover:bg-[#E6DCD1] text-[#2C221E] text-xs sm:text-sm font-semibold border border-[#DFD2C3] transition-all flex items-center gap-2">
+                        <a href="#hubungi" class="w-full sm:w-auto justify-center px-5 py-3.5 sm:py-3 rounded-xl bg-[#F3ECE4] hover:bg-[#E6DCD1] text-[#2C221E] text-xs sm:text-sm font-semibold border border-[#DFD2C3] transition-all flex items-center gap-2">
                             <i data-lucide="user-check" class="w-4 h-4 text-[#7D5A44]"></i>
                             <span>Hubungi Calon</span>
                         </a>
@@ -116,35 +121,35 @@
                 </div>
 
                 <!-- Kad Ringkasan Eksekutif -->
-                <div class="lg:w-80 bg-[#F6EFE6] rounded-2xl border border-[#E6DCD1] p-5 space-y-3.5 shrink-0">
+                <div class="w-full lg:w-80 bg-[#F6EFE6] rounded-2xl border border-[#E6DCD1] p-4 sm:p-5 space-y-3.5 shrink-0">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-[#8C7362]">Ringkasan Eksekutif</p>
-                    <div class="space-y-3 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 text-xs">
                         <div class="flex items-start gap-2.5">
                             <i data-lucide="graduation-cap" class="w-4 h-4 text-[#7D5A44] shrink-0 mt-0.5"></i>
-                            <div>
+                            <div class="min-w-0">
                                 <span class="text-[#8C7362] block">Pendidikan Tertinggi</span>
-                                <span id="disp-edu-short" class="font-bold text-[#2C221E]">UUM (CGPA: 3.23)</span>
+                                <span id="disp-edu-short" class="font-bold text-[#2C221E] break-words">UUM (CGPA: 3.23)</span>
                             </div>
                         </div>
                         <div class="flex items-start gap-2.5">
                             <i data-lucide="briefcase" class="w-4 h-4 text-[#7D5A44] shrink-0 mt-0.5"></i>
-                            <div>
+                            <div class="min-w-0">
                                 <span class="text-[#8C7362] block">Pengalaman Terkini</span>
-                                <span id="disp-exp-short" class="font-bold text-[#2C221E]">Video Editor Intern (Glominix)</span>
+                                <span id="disp-exp-short" class="font-bold text-[#2C221E] break-words">Video Editor Intern (Glominix)</span>
                             </div>
                         </div>
                         <div class="flex items-start gap-2.5">
                             <i data-lucide="map-pin" class="w-4 h-4 text-[#7D5A44] shrink-0 mt-0.5"></i>
-                            <div>
+                            <div class="min-w-0">
                                 <span class="text-[#8C7362] block">Lokasi Semasa</span>
-                                <span id="disp-location" class="font-bold text-[#2C221E]">Ajil, Terengganu</span>
+                                <span id="disp-location" class="font-bold text-[#2C221E] break-words">Ajil, Terengganu</span>
                             </div>
                         </div>
                         <div class="flex items-start gap-2.5">
                             <i data-lucide="phone" class="w-4 h-4 text-[#7D5A44] shrink-0 mt-0.5"></i>
-                            <div>
+                            <div class="min-w-0">
                                 <span class="text-[#8C7362] block">Telefon / WhatsApp</span>
-                                <span id="disp-phone" class="font-bold text-[#2C221E]">011-21276440</span>
+                                <span id="disp-phone" class="font-bold text-[#2C221E] break-words">011-21276440</span>
                             </div>
                         </div>
                     </div>
@@ -154,50 +159,50 @@
     </header>
 
     <!-- Bahagian Galeri Hasil Kerja -->
-    <section id="portfolio" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E6DCD1] pb-5">
+    <section id="portfolio" class="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-6 sm:space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E6DCD1] pb-4 sm:pb-5">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#967E6E]">Karya & Projek Terpilih</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2C221E] mt-1">Portfolio Video & Rekaan Poster</h2>
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#967E6E]">Karya & Projek Terpilih</span>
+                <h2 class="font-display text-xl sm:text-3xl font-bold text-[#2C221E] mt-1">Portfolio Video & Rekaan Poster</h2>
             </div>
 
-            <!-- Penapis Kategori -->
-            <div class="inline-flex p-1.5 rounded-2xl bg-[#FFFDFB] border border-[#E6DCD1] shadow-sm self-start sm:self-auto">
-                <button onclick="filterShowcase('all')" id="filter-all" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#4A3728] text-[#FAF7F2] transition-all shadow-sm">
-                    Semua Karya
+            <!-- Penapis Kategori (Mesra Skrin Telefon) -->
+            <div class="grid grid-cols-3 sm:inline-flex p-1.5 rounded-2xl bg-[#FFFDFB] border border-[#E6DCD1] shadow-sm w-full sm:w-auto gap-1">
+                <button onclick="filterShowcase('all')" id="filter-all" class="px-2.5 sm:px-4 py-2.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold bg-[#4A3728] text-[#FAF7F2] transition-all shadow-sm text-center truncate">
+                    Semua
                 </button>
-                <button onclick="filterShowcase('poster')" id="filter-poster" class="px-4 py-2 rounded-xl text-xs font-semibold text-[#6E5A4F] hover:bg-[#F3ECE4] transition-all">
-                    Rekaan Poster
+                <button onclick="filterShowcase('poster')" id="filter-poster" class="px-2.5 sm:px-4 py-2.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-[#6E5A4F] hover:bg-[#F3ECE4] transition-all text-center truncate">
+                    Poster
                 </button>
-                <button onclick="filterShowcase('video')" id="filter-video" class="px-4 py-2 rounded-xl text-xs font-semibold text-[#6E5A4F] hover:bg-[#F3ECE4] transition-all">
-                    Video Promosi
+                <button onclick="filterShowcase('video')" id="filter-video" class="px-2.5 sm:px-4 py-2.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-[#6E5A4F] hover:bg-[#F3ECE4] transition-all text-center truncate">
+                    Video
                 </button>
             </div>
         </div>
 
         <!-- Grid Karya -->
-        <div id="direct-showcase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="direct-showcase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             <!-- Kad karya dijana secara dinamik -->
         </div>
     </section>
 
     <!-- Modal Pratonton Penuh (View-Only) -->
-    <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-[#1F1714]/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal(event)">
-        <div class="relative max-w-4xl w-full bg-[#FFFDFB] rounded-3xl overflow-hidden shadow-2xl border border-[#E6DCD1]" onclick="event.stopPropagation()">
-            <div class="px-6 py-4 bg-[#F6EFE6] border-b border-[#E6DCD1] flex items-center justify-between gap-4">
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-[#1F1714]/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="closeModal(event)">
+        <div class="relative max-w-4xl w-full bg-[#FFFDFB] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-[#E6DCD1] max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
+            <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#F6EFE6] border-b border-[#E6DCD1] flex items-center justify-between gap-3 shrink-0">
                 <div class="min-w-0">
-                    <span id="modal-category" class="text-[11px] font-bold uppercase tracking-wider text-[#8C7362]">Kategori</span>
-                    <h3 id="modal-title" class="font-display font-bold text-base sm:text-lg text-[#2C221E] truncate">Tajuk Karya</h3>
+                    <span id="modal-category" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#8C7362] block truncate">Kategori</span>
+                    <h3 id="modal-title" class="font-display font-bold text-sm sm:text-lg text-[#2C221E] truncate">Tajuk Karya</h3>
                 </div>
                 <button onclick="forceCloseModal()" class="p-2 rounded-xl bg-[#FFFDFB] hover:bg-[#E6DCD1] text-[#2C221E] border border-[#DFD2C3] transition-colors shrink-0">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div id="modal-media-container" class="bg-[#241A14] flex items-center justify-center min-h-[280px]">
+            <div id="modal-media-container" class="bg-[#241A14] flex items-center justify-center min-h-[220px] sm:min-h-[280px] overflow-hidden">
                 <!-- Media dimuatkan di sini -->
             </div>
-            <div class="px-6 py-4 bg-[#FFFDFB] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#5E4D44]">
-                <p id="modal-desc">Penerangan hasil kerja.</p>
+            <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#FFFDFB] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#5E4D44] shrink-0">
+                <p id="modal-desc" class="leading-relaxed">Penerangan hasil kerja.</p>
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8C7362] shrink-0">
                     <i data-lucide="shield" class="w-3.5 h-3.5 text-[#7D5A44]"></i>
                     <span>Hak Cipta Terpelihara</span>
@@ -207,13 +212,13 @@
     </div>
 
     <!-- Bahagian Kemahiran Perisian & Pengalaman (Berdasarkan Resume) -->
-    <section id="kelayakan" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <section id="kelayakan" class="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
             <!-- Lajur Kiri: Pengalaman Kerja & Pendidikan -->
-            <div class="lg:col-span-7 space-y-6">
+            <div class="lg:col-span-7 space-y-5 sm:space-y-6">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-[#967E6E]">Latar Belakang Kerjaya</span>
-                    <h2 class="font-display text-2xl font-bold text-[#2C221E] mt-1">Pengalaman Kerja & Pendidikan</h2>
+                    <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#967E6E]">Latar Belakang Kerjaya</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-[#2C221E] mt-1">Pengalaman Kerja & Pendidikan</h2>
                 </div>
 
                 <div id="experience-display-list" class="space-y-4">
@@ -221,7 +226,7 @@
                 </div>
 
                 <!-- Pendidikan -->
-                <div class="p-6 rounded-2xl bg-[#FFFDFB] border border-[#E6DCD1] shadow-sm space-y-4">
+                <div class="p-5 sm:p-6 rounded-2xl bg-[#FFFDFB] border border-[#E6DCD1] shadow-sm space-y-4">
                     <h3 class="font-display font-bold text-base sm:text-lg text-[#2C221E] border-b border-[#EFE8DF] pb-2.5">Kelayakan Akademik</h3>
                     <div id="education-display-list" class="space-y-4">
                         <!-- Senarai pendidikan dijana oleh JavaScript -->
@@ -230,13 +235,13 @@
             </div>
 
             <!-- Lajur Kanan: Kompetensi, Perisian & Kepimpinan -->
-            <div class="lg:col-span-5 space-y-6">
+            <div class="lg:col-span-5 space-y-5 sm:space-y-6">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-[#967E6E]">Kepakaran & Nilai Tambah</span>
-                    <h2 class="font-display text-2xl font-bold text-[#2C221E] mt-1">Kemahiran & Kompetensi</h2>
+                    <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#967E6E]">Kepakaran & Nilai Tambah</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-[#2C221E] mt-1">Kemahiran & Kompetensi</h2>
                 </div>
 
-                <div class="p-6 rounded-2xl bg-[#FFFDFB] border border-[#E6DCD1] shadow-sm space-y-6">
+                <div class="p-5 sm:p-6 rounded-2xl bg-[#FFFDFB] border border-[#E6DCD1] shadow-sm space-y-6">
                     <!-- Kompetensi Utama -->
                     <div id="skills-display-list" class="space-y-4">
                         <!-- Kemahiran dijana oleh JavaScript -->
@@ -263,23 +268,23 @@
     </section>
 
     <!-- Bahagian Hubungi Majikan -->
-    <section id="hubungi" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="rounded-3xl bg-[#3B2B20] text-[#FAF7F2] p-8 sm:p-12 text-center shadow-lg">
-            <h2 class="font-display text-2xl sm:text-3xl font-bold">Maklumat Perhubungan Calon</h2>
-            <p class="text-[#DFD2C3] mt-3 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+    <section id="hubungi" class="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="rounded-3xl bg-[#3B2B20] text-[#FAF7F2] p-6 sm:p-12 text-center shadow-lg">
+            <h2 class="font-display text-xl sm:text-3xl font-bold">Maklumat Perhubungan Calon</h2>
+            <p class="text-[#DFD2C3] mt-2.5 sm:mt-3 max-w-xl mx-auto text-xs sm:text-base leading-relaxed">
                 Terima kasih kerana meluangkan masa meneliti profil dan hasil kerja saya. Sila hubungi saya untuk sebarang pertanyaan lanjut atau penetapan sesi temuduga.
             </p>
-            <div class="mt-6 flex flex-wrap justify-center gap-6 text-sm text-[#DFD2C3]">
-                <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#C4A88E]"></i> <span id="footer-location">Ajil, Terengganu</span></span>
-                <span class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-[#C4A88E]"></i> <span id="footer-phone">011-21276440</span></span>
-                <span class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-[#C4A88E]"></i> <span id="footer-email">nurulaina0203@gmail.com</span></span>
+            <div class="mt-5 sm:mt-6 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-[#DFD2C3]">
+                <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#C4A88E] shrink-0"></i> <span id="footer-location">Ajil, Terengganu</span></span>
+                <span class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-[#C4A88E] shrink-0"></i> <span id="footer-phone">011-21276440</span></span>
+                <span class="flex items-center gap-2 break-all"><i data-lucide="mail" class="w-4 h-4 text-[#C4A88E] shrink-0"></i> <span id="footer-email">nurulaina0203@gmail.com</span></span>
             </div>
-            <div class="mt-8 flex flex-wrap justify-center gap-4">
-                <a id="whatsapp-link" href="https://wa.me/601121276440" target="_blank" class="px-6 py-3 rounded-xl bg-[#7D5A44] hover:bg-[#6A4B38] text-[#FAF7F2] text-sm font-semibold transition-all flex items-center gap-2 shadow-sm">
+            <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+                <a id="whatsapp-link" href="https://wa.me/601121276440" target="_blank" class="w-full sm:w-auto justify-center px-6 py-3.5 sm:py-3 rounded-xl bg-[#7D5A44] hover:bg-[#6A4B38] text-[#FAF7F2] text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 shadow-sm">
                     <i data-lucide="message-circle" class="w-4 h-4"></i>
                     <span>Hubungi via WhatsApp</span>
                 </a>
-                <button onclick="copyEmail()" class="px-6 py-3 rounded-xl bg-[#4F3B2D] hover:bg-[#5E4737] text-[#FAF7F2] text-sm font-semibold border border-[#6E5341] transition-all flex items-center gap-2">
+                <button onclick="copyEmail()" class="w-full sm:w-auto justify-center px-6 py-3.5 sm:py-3 rounded-xl bg-[#4F3B2D] hover:bg-[#5E4737] text-[#FAF7F2] text-xs sm:text-sm font-semibold border border-[#6E5341] transition-all flex items-center gap-2">
                     <i data-lucide="copy" class="w-4 h-4"></i>
                     <span id="email-btn-text">Salin E-mel Rasmi</span>
                 </button>
@@ -288,10 +293,10 @@
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-[#E6DCD1] py-8 mt-8 text-center text-xs text-[#8C7362]">
-        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; 2026 Portfolio Profesional — <span id="copyright-name">Nurul Aina Binti Che Zaiwai</span>. Hak Cipta Terpelihara.</p>
-            <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 text-[#8C7362] hover:text-[#2C221E] transition-colors font-medium">
+    <footer class="border-t border-[#E6DCD1] py-6 sm:py-8 mt-6 sm:mt-8 text-center text-xs text-[#8C7362]">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+            <p class="leading-relaxed">&copy; 2026 Portfolio Profesional — <span id="copyright-name">Nurul Aina Binti Che Zaiwai</span>. Hak Cipta Terpelihara.</p>
+            <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 py-2 px-3 rounded-xl hover:bg-[#F3ECE4] text-[#8C7362] hover:text-[#2C221E] transition-colors font-medium">
                 <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                 <span>Log Masuk Pemilik</span>
             </button>
@@ -301,20 +306,20 @@
     <!-- ===================================================================== -->
     <!-- MODAL DASHBOARD ADMIN (LOG MASUK & PENGURUSAN SEMUA KANDUNGAN)        -->
     <!-- ===================================================================== -->
-    <div id="admin-modal" class="fixed inset-0 z-[110] hidden bg-[#1F1714]/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeAdminModal(event)">
-        <div class="relative max-w-4xl w-full bg-[#FFFDFB] rounded-3xl overflow-hidden shadow-2xl border border-[#E6DCD1] max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
+    <div id="admin-modal" class="fixed inset-0 z-[110] hidden bg-[#1F1714]/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeAdminModal(event)">
+        <div class="relative max-w-4xl w-full bg-[#FFFDFB] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-[#E6DCD1] h-[92vh] sm:h-auto sm:max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
             <!-- Header Admin -->
-            <div class="px-6 py-4 bg-[#3B2B20] text-[#FAF7F2] flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-[#8B6249]/30 border border-[#C4A88E]/40 flex items-center justify-center text-[#E5C9B0]">
+            <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#3B2B20] text-[#FAF7F2] flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-[#8B6249]/30 border border-[#C4A88E]/40 flex items-center justify-center text-[#E5C9B0] shrink-0">
                         <i data-lucide="shield" class="w-4 h-4"></i>
                     </div>
-                    <div>
-                        <h3 class="font-display font-bold text-base text-[#FAF7F2]">Dashboard Admin Portfolio</h3>
-                        <p class="text-[11px] text-[#C4A88E]">Sunting profil, pengalaman, kemahiran, dan galeri karya secara menyeluruh</p>
+                    <div class="min-w-0">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-[#FAF7F2] truncate">Dashboard Admin Portfolio</h3>
+                        <p class="text-[10px] sm:text-[11px] text-[#C4A88E] truncate">Sunting profil, pengalaman, kemahiran & galeri karya</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 shrink-0">
                     <button onclick="forceCloseAdminModal()" class="p-2 rounded-xl bg-[#4F3B2D] hover:bg-[#614938] text-[#E6DCD1] hover:text-white transition-colors">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
@@ -933,9 +938,9 @@
                 const btn = document.getElementById(`filter-${cat}`);
                 if (!btn) return;
                 if (cat === category) {
-                    btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-[#4A3728] text-[#FAF7F2] transition-all shadow-sm';
+                    btn.className = 'px-2.5 sm:px-4 py-2.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold bg-[#4A3728] text-[#FAF7F2] transition-all shadow-sm text-center truncate';
                 } else {
-                    btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold text-[#6E5A4F] hover:bg-[#F3ECE4] transition-all';
+                    btn.className = 'px-2.5 sm:px-4 py-2.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-[#6E5A4F] hover:bg-[#F3ECE4] transition-all text-center truncate';
                 }
             });
             renderShowcase(category);
@@ -1450,6 +1455,11 @@
         });
 
         // Menu Mudah Alih
+        window.closeMobileMenu = function() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.add('hidden');
+        };
+
         const mobileBtn = document.getElementById('mobile-menu-btn');
         if (mobileBtn) {
             mobileBtn.addEventListener('click', () => {
