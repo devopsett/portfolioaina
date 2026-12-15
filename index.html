@@ -420,8 +420,8 @@
                                 </div>
 
                                 <div class="sm:col-span-2">
-                                    <label class="block text-xs font-semibold text-[#4A3728] mb-1">Penerangan Ringkas (Untuk Penemuduga)</label>
-                                    <textarea id="item-desc" rows="2" placeholder="Terangkan peranan anda, perisian yang digunakan, dan tujuan rekaan/video ini..." required class="w-full px-3.5 py-2 rounded-xl border border-[#D6C7B7] bg-white focus:outline-none focus:ring-2 focus:ring-[#4A3728]"></textarea>
+                                    <label class="block text-xs font-semibold text-[#4A3728] mb-1">Penerangan Ringkas <span class="text-[#8C7362] font-normal">(Pilihan / Optional)</span></label>
+                                    <textarea id="item-desc" rows="2" placeholder="Pilihan: Terangkan peranan anda atau perisian yang digunakan..." class="w-full px-3.5 py-2 rounded-xl border border-[#D6C7B7] bg-white focus:outline-none focus:ring-2 focus:ring-[#4A3728]"></textarea>
                                 </div>
 
                                 <div class="sm:col-span-2 flex justify-end pt-1">
@@ -692,27 +692,17 @@
                 client: 'Infra Holding Sdn. Bhd. (Glominix)',
                 description: 'Rekaan poster promosi digital bagi kempen pemasaran media sosial dan acara jualan korporat.',
                 driveFileId: '',
-                fallbackImg: 'https://placehold.co/800x1000/0f172a/ffffff?text=Contoh+Poster+Promosi',
-                isDefault: true
-            },
-            {
-                id: 'default-2',
-                type: 'video',
-                categoryLabel: 'Video Promosi',
-                title: 'Video Sorotan Kempen & Acara Jualan',
-                client: 'Infra Holding Sdn. Bhd. (Glominix)',
-                description: 'Suntingan video promosi berdurasi pendek untuk meningkatkan penglibatan pelanggan di platform digital.',
-                driveFileId: '',
-                fallbackImg: 'https://placehold.co/800x1000/1e293b/ffffff?text=Contoh+Video+Promosi',
+                fallbackImg: 'https://placehold.co/800x1000/4A3728/FAF7F2?text=Contoh+Poster+Promosi',
                 isDefault: true
             }
         ];
 
-        let showcaseItems = [...defaultShowcaseItems];
+        let showcaseItems = [];
         let currentFilter = 'all';
         let isAdminAuthenticated = false;
+        let isInitialLoading = true;
 
-        // Muat turun semua karya dan konfigurasi laman terus dari pelayan Google Apps Script (kekal walaupun refresh)
+        // Muat turun semua karya dan konfigurasi laman terus dari pelayan Google Apps Script
         async function loadCloudDataFromServer() {
             try {
                 const res = await fetch(GOOGLE_APPS_SCRIPT_URL, {
@@ -723,21 +713,34 @@
                 if (result.status === 'success') {
                     if (Array.isArray(result.items) && result.items.length > 0) {
                         showcaseItems = result.items;
+                        localStorage.setItem('cached_portfolio_items', JSON.stringify(showcaseItems));
+                    } else if (showcaseItems.length === 0) {
+                        showcaseItems = [...defaultShowcaseItems];
                     }
+
                     if (result.siteContent) {
                         siteContent = { ...defaultSiteContent, ...result.siteContent };
+                        localStorage.setItem('cached_site_content', JSON.stringify(siteContent));
                     }
-                    renderAllSiteContent();
-                    renderShowcase(currentFilter);
-                    renderAdminList();
+                } else if (showcaseItems.length === 0) {
+                    showcaseItems = [...defaultShowcaseItems];
                 }
             } catch (err) {
                 console.error('Ralat memuat turun data pelayan:', err);
+                if (showcaseItems.length === 0) {
+                    showcaseItems = [...defaultShowcaseItems];
+                }
+            } finally {
+                isInitialLoading = false;
+                renderAllSiteContent();
+                renderShowcase(currentFilter);
+                renderAdminList();
             }
         }
 
-        // Simpan senarai karya terkini ke pelayan Google Apps Script supaya tidak hilang bila refresh
+        // Simpan senarai karya terkini ke pelayan Google Apps Script & cache tempatan
         async function syncPortfolioItemsToServer() {
+            localStorage.setItem('cached_portfolio_items', JSON.stringify(showcaseItems));
             if (!adminSessionToken) return;
             try {
                 await fetch(GOOGLE_APPS_SCRIPT_URL, {
@@ -875,6 +878,21 @@
             const grid = document.getElementById('direct-showcase-grid');
             if (!grid) return;
 
+            // Papar animasi pemuatan (skeleton) ketika kali pertama memuat turun data sebenar
+            if (isInitialLoading && showcaseItems.length === 0) {
+                grid.innerHTML = [1, 2, 3].map(() => `
+                    <div class="bg-[#FFFDFB] rounded-3xl border border-[#E6DCD1] overflow-hidden shadow-sm animate-pulse">
+                        <div class="aspect-[4/5] bg-[#EFE8DF]"></div>
+                        <div class="p-5 space-y-2.5">
+                            <div class="h-3 w-1/3 bg-[#E6DCD1] rounded"></div>
+                            <div class="h-4 w-3/4 bg-[#DFD2C3] rounded"></div>
+                            <div class="h-3 w-full bg-[#EFE8DF] rounded"></div>
+                        </div>
+                    </div>
+                `).join('');
+                return;
+            }
+
             const filtered = filter === 'all'
                 ? showcaseItems
                 : showcaseItems.filter(item => item.type === filter);
@@ -923,7 +941,7 @@
                             <div>
                                 <p class="text-[11px] font-bold text-[#8C7362]">${item.client}</p>
                                 <h3 class="font-display font-bold text-base text-[#2C221E] mt-0.5 line-clamp-1">${item.title}</h3>
-                                <p class="text-xs text-[#5E4D44] mt-1.5 line-clamp-2 leading-relaxed">${item.description}</p>
+                                ${item.description ? `<p class="text-xs text-[#5E4D44] mt-1.5 line-clamp-2 leading-relaxed">${item.description}</p>` : ''}
                             </div>
                         </div>
                     </div>
@@ -953,7 +971,14 @@
 
             document.getElementById('modal-category').textContent = `${item.categoryLabel} • ${item.client}`;
             document.getElementById('modal-title').textContent = item.title;
-            document.getElementById('modal-desc').textContent = item.description;
+            const modalDescEl = document.getElementById('modal-desc');
+            if (item.description) {
+                modalDescEl.textContent = item.description;
+                modalDescEl.classList.remove('hidden');
+            } else {
+                modalDescEl.textContent = '';
+                modalDescEl.classList.add('hidden');
+            }
 
             const container = document.getElementById('modal-media-container');
             if (item.type === 'video' && item.driveFileId) {
@@ -1134,6 +1159,7 @@
         }
 
         async function persistSiteContent() {
+            localStorage.setItem('cached_site_content', JSON.stringify(siteContent));
             renderAllSiteContent();
             if (adminSessionToken) {
                 try {
@@ -1469,6 +1495,21 @@
 
         // Permulaan Halaman
         window.addEventListener('DOMContentLoaded', () => {
+            // Semak jika terdapat data terkini yang telah disimpan dalam cache pelayar
+            try {
+                const cachedItems = localStorage.getItem('cached_portfolio_items');
+                const cachedContent = localStorage.getItem('cached_site_content');
+                if (cachedItems) {
+                    showcaseItems = JSON.parse(cachedItems);
+                    isInitialLoading = false;
+                }
+                if (cachedContent) {
+                    siteContent = { ...defaultSiteContent, ...JSON.parse(cachedContent) };
+                }
+            } catch (e) {
+                console.warn('Cache tempatan tidak tersedia:', e);
+            }
+
             renderAllSiteContent();
             renderShowcase('all');
             loadCloudDataFromServer();
